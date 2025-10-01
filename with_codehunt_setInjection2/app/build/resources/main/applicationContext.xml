@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/util
+           https://www.springframework.org/schema/util/spring-util.xsd">
+
+<!--    <bean id="employee" class="org.example.Employee">-->
+<!--       <constructor-arg name="defaultemployee" ref="set"/>-->
+<!--    </bean>-->
+<!--    <bean id="set" class="java.util.HashSet" >-->
+<!--        <constructor-arg>-->
+<!--            <set>-->
+<!--                <value>1</value>-->
+<!--                <value>2</value>-->
+<!--                <value>3</value>-->
+<!--                <value>4</value>-->
+<!--                <value>5</value>-->
+<!--                <value>6</value>-->
+<!--            </set>-->
+<!--        </constructor-arg>-->
+<!--    </bean>-->
+
+    <bean id="acc1" class="org.example.Account">
+        <constructor-arg name="Accno" value="3456565532"/>
+        <constructor-arg name="AccountHolderName" value="Hars"/>
+    </bean>
+
+    <bean id="acc2" class="org.example.Account">
+        <constructor-arg name="Accno" value="1233"/>
+        <constructor-arg name="AccountHolderName" value="rohit"/>
+    </bean>
+
+    <bean id="acc3" class="org.example.Account">
+        <constructor-arg name="Accno" value="0000"/>
+        <constructor-arg name="AccountHolderName" value="mannu"/>
+    </bean>
+    <bean id="employee" class="org.example.Employee">
+        <constructor-arg name="defaultAccount" ref="set"/></bean>
+    <bean>
+<constructor-arg>
+    <set>
+        <ref bean="acc1"/>
+        <ref bean="acc2"/>
+        <ref bean="acc3"/>
+    </set>
+</constructor-arg>
+    </bean>
+</beans>
